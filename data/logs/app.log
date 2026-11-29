@@ -1,0 +1,614 @@
+2026-10-20 20:50:43,484 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-10-20 20:50:49,742 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-10-20 20:51:39,631 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-10-20 20:56:00,454 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-10-20 20:56:22,025 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-10-23 17:21:54,017 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-10-23 17:22:12,723 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-10-23 17:23:02,934 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-10-23 17:23:18,016 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-10-23 17:24:45,653 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-10-23 17:25:01,429 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-10-23 17:27:13,201 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-10-23 17:27:27,206 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-11-04 14:15:57,278 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:16:24,444 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 40, in load
+    from ultralytics import YOLO  # imported lazily: it pulls in PyTorch and is slow to import
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\__init__.py", line 11, in <module>
+    from ultralytics.models import NAS, RTDETR, SAM, YOLO, FastSAM, YOLOWorld
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\__init__.py", line 3, in <module>
+    from .fastsam import FastSAM
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\fastsam\__init__.py", line 3, in <module>
+    from .model import FastSAM
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\fastsam\model.py", line 5, in <module>
+    from ultralytics.engine.model import Model
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 8, in <module>
+    import torch
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 4551] An Application Control policy has blocked this file. Error loading "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\lib\torch_python.dll" or one of its dependencies.
+2026-11-04 14:20:40,713 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:20:53,987 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:24:22,571 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:24:22,571 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:24:25,670 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:24:25,670 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:24:25,869 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:24:25,869 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:24:25,982 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:24:25,998 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:24:26,218 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:24:26,218 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:24:26,925 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:24:26,931 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:24:31,944 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:24:31,944 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:35:40,443 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-04 14:35:46,340 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:35:46,350 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:35:48,592 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:35:48,602 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:43:17,152 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:43:17,155 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:43:18,269 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:43:18,271 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:43:19,859 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:43:19,859 ERROR app.context: Person model load failed
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 44, in load
+    model = YOLO(str(self.model_path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\models\yolo\model.py", line 23, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 145, in __init__
+    self._load(model, task=task)
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\engine\model.py", line 288, in _load
+    self.model, self.ckpt = attempt_load_one_weight(weights)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 910, in attempt_load_one_weight
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\nn\tasks.py", line 837, in torch_safe_load
+    ckpt = torch.load(file, map_location="cpu")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\ultralytics\utils\patches.py", line 86, in torch_load
+    return _torch_load(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    return _load(
+           ^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2241, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\serialization.py", line 2204, in persistent_load
+    nbytes = numel * torch._utils._element_size(dtype)
+                     ^^^^^^^^^^^^
+  File "C:\Users\lucky\Downloads\classroom_assistant\.venv\Lib\site-packages\torch\__init__.py", line 3413, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute '_utils'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\context.py", line 48, in load_person_detector
+    self.person_detector.load()
+  File "C:\Users\lucky\Downloads\classroom_assistant\app\person_detector.py", line 48, in load
+    raise ModelError(f"YOLO model failed to initialise: {exc}") from exc
+app.errors.ModelError: YOLO model failed to initialise: module 'torch' has no attribute '_utils'
+2026-11-04 14:43:40,509 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-04 14:43:48,520 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-11-04 14:43:56,952 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-06 14:31:13,325 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-06 14:31:22,827 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-11-07 14:33:23,205 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-07 14:33:45,083 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-11-07 14:33:47,329 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 14:46:25,972 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 14:47:21,228 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 14:48:02,164 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 14:48:44,424 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 14:49:38,153 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 16:31:59,576 INFO app.face_recognition_service: Face detector and recogniser loaded from C:\Users\lucky\Downloads\classroom_assistant\models
+2026-11-07 16:32:13,898 INFO app.person_detector: YOLO person detector loaded from C:\Users\lucky\Downloads\classroom_assistant\models\yolov8n.pt
+2026-11-07 16:47:40,010 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 16:49:11,690 INFO app.camera_service: Camera 0 opened (backend 700)
+2026-11-07 16:50:11,087 INFO app.camera_service: Camera 0 opened (backend 700)

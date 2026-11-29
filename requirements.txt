@@ -1,0 +1,5 @@
+# Target: Windows 10/11, Python 3.11 (64-bit). Versions are pinned but NOT yet install-tested on Windows.
+numpy==1.26.4
+opencv-python==4.10.0.84     # includes cv2.FaceDetectorYN / cv2.FaceRecognizerSF (needs >= 4.8)
+PySide6==6.7.3
+ultralytics==8.3.40          # YOLOv8 person detector; pulls in PyTorch (CPU build on Windows)

@@ -1,0 +1,21 @@
+{
+  "camera_index": 0,
+  "frame_width": 640,
+  "frame_height": 480,
+  "recognition_threshold": 0.45,
+  "recognition_margin": 0.05,
+  "min_confirmations": 5,
+  "confirmation_window_seconds": 4.0,
+  "person_confidence": 0.45,
+  "face_detection_score": 0.85,
+  "yolo_image_size": 480,
+  "max_faces_per_frame": 10,
+  "enroll_target_samples": 5,
+  "enroll_min_face_px": 100,
+  "enroll_min_sharpness": 25.0,
+  "enroll_max_similarity": 0.95,
+  "enroll_min_interval_seconds": 0.8,
+  "enroll_max_samples_per_student": 30,
+  "reject_cross_student_enrollment": true,
+  "show_fps": true
+}
